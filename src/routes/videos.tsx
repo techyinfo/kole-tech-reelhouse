@@ -22,12 +22,12 @@ export const Route = createFileRoute("/videos")({
       {
         name: "description",
         content:
-          "Every TechElodeon upload: home lab builds, local AI, networking, security, hardware and dev tools. Filter by topic.",
+          "Recent public TechElodeon uploads with real YouTube titles, publication dates and available view counts.",
       },
       { property: "og:title", content: "All Videos — TechElodeon" },
       {
         property: "og:description",
-        content: "The full TechElodeon library, filtered by tech topic.",
+        content: "Recent TechElodeon uploads, directly from YouTube’s public feed.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -78,8 +78,8 @@ function VideosPage() {
 
       {shown.length > 0 ? (
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((video) => (
-            <VideoCard key={video.id} video={video} />
+          {shown.map((video, index) => (
+            <VideoCard key={video.id} video={video} priority={index === 0} />
           ))}
         </div>
       ) : category && VIDEOS.length > 0 ? (

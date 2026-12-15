@@ -1,7 +1,10 @@
 # TechElodeon
 
-- [ ] Replace placeholder videos everywhere with real YouTube uploads and honest feed availability.
-- [ ] Help with YouTube API-key setup; investigate a public-feed option without a key.
-- [ ] Add live tech-news headlines with source links.
-- [ ] Add sign-in, signup, password reset, and sign-out (waiting on profile-data decision).
-- [ ] Verify pages, feed mapping tests, and account flows.
+- [x] Replace placeholder videos everywhere with real public YouTube feed data and honest availability.
+- [x] Explain YouTube API-key setup and connect the public-feed option without a key.
+- [x] Add live Engadget tech-news headlines with source links.
+- [x] Add basic sign-in, signup confirmation, password reset, and sign-out; no profile fields.
+- [x] Verify pages, feed mapping tests, test-account recognition, persistent sign-out, and invalid login handling.
+- [ ] Full YouTube upload history and API statistics: wait for a YouTube Data API connection if the owner wants to go beyond the 15-item public feed.
+
+Verification limit: signup email delivery, successful password recovery, and completed Google/Lovable sign-in were not exercised. Providers were enabled and form navigation was checked.
