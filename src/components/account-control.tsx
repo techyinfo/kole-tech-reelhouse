@@ -21,6 +21,7 @@ export function AccountControl() {
   }
   return <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
     <Link to="/auth" className="text-primary">{session ? "Account" : "Sign in"}</Link>
+    {!session && <Link to="/auth" search={{ mode: "signup" }} className="rounded-sm bg-primary px-3 py-2 text-primary-foreground">Sign up free</Link>}
     {session && <button disabled={busy} type="button" onClick={signOut}>{busy ? "Signing out…" : "Sign out"}</button>}
     {error && <p role="alert">{error}</p>}
   </div>;

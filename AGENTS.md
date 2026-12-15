@@ -34,3 +34,4 @@ use the editor.
 - The YouTube library uses the channel's public Atom feed; label its recent-upload limit and missing statistics instead of implying a complete catalog.
 - Keep site pages public; accounts provide sign-in without gating videos or news.
 - Own one auth-state subscription at the root, with query cache teardown before sign-out to avoid stale private data.
+- Email-link sign-in requires an existing account; keep registration explicit and only offer typed email codes once custom auth templates deliver them.

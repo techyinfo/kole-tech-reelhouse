@@ -8,3 +8,11 @@
 - [ ] Full YouTube upload history and API statistics: wait for a YouTube Data API connection if the owner wants to go beyond the 15-item public feed.
 
 Verification limit: signup email delivery, successful password recovery, and completed Google/Lovable sign-in were not exercised. Providers were enabled and form navigation was checked.
+
+## Account and discovery additions
+- [x] Make free sign-up easy to find on desktop, mobile, and the account screen.
+- [x] Add email-link sign-in using built-in authentication emails while code emails await sender setup.
+- [ ] Send typed login codes from the requested hello@techelodeon.dev address: waits for owned sender-domain setup and verification.
+- [ ] Explain access to the hello@techelodeon.dev inbox: waits for whether it exists and which mail provider hosts it.
+- [ ] Add daily/weekly/monthly news options: waits for whether these mean filters or newsletters.
+- [ ] Add free, signed-in AI help: waits for the selected purpose and whether web search is required.
