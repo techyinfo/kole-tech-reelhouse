@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Mail, Youtube } from "lucide-react";
 
-import { CATEGORIES, CHANNEL, EPISODE_TOTAL, SERIES, VIDEOS } from "@/data/channel";
+import { CATEGORIES, CHANNEL } from "@/data/channel";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Why TechElodeon exists: a tech-only YouTube channel covering home lab, local AI, networking, security and dev tools, with a new upload every Saturday.",
+          "Why TechElodeon exists: a tech-only YouTube channel covering home lab, local AI, networking, security and dev tools, with real public uploads and tech headlines.",
       },
       { property: "og:title", content: "About — TechElodeon" },
       {
@@ -57,10 +57,7 @@ function AboutPage() {
           The coverage is deliberately narrow. {CATEGORIES.join(", ")} — that is the whole list. No
           vlogs, no desk setups for their own sake, no unboxing something I have not used.
         </p>
-        <p>
-          Right now that is {VIDEOS.length} uploads and {EPISODE_TOTAL} episodes across{" "}
-          {SERIES.length} series, with {CHANNEL.schedule.toLowerCase()}.
-        </p>
+        <p>The library reads YouTube’s public upload feed, without invented videos or statistics. The news section links to technology reporting from Engadget.</p>
       </div>
 
       <div className="mt-12 grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-3">
@@ -72,23 +69,6 @@ function AboutPage() {
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{principle.body}</p>
           </div>
         ))}
-      </div>
-
-      <div className="mt-12 border-t border-border pt-8">
-        <h2 className="font-display text-2xl font-semibold text-foreground">What you get</h2>
-        <ul className="mt-4 space-y-3">
-          {SERIES.map((series) => (
-            <li key={series.name} className="flex flex-wrap items-baseline gap-x-3">
-              <span className="font-display text-base font-semibold text-foreground">
-                {series.name}
-              </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                {series.episodes} episodes
-              </span>
-              <span className="text-sm text-muted-foreground">{series.blurb}</span>
-            </li>
-          ))}
-        </ul>
       </div>
 
       <div className="mt-12 flex flex-wrap gap-3 border-t border-border pt-8">

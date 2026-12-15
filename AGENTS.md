@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App decisions
+- Fetch public external feeds in server functions with bounded requests; keep feed parsing pure and tested so upstream failures never produce invented content.
+- The YouTube library uses the channel's public Atom feed; label its recent-upload limit and missing statistics instead of implying a complete catalog.
+- Keep site pages public; accounts provide sign-in without gating videos or news.
+- Own one auth-state subscription at the root, with query cache teardown before sign-out to avoid stale private data.

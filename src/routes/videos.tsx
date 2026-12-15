@@ -2,7 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
 import { VideoCard } from "@/components/video-card";
-import { CATEGORIES, CHANNEL, VIDEOS, videoSearch, type Category } from "@/data/channel";
+import { CATEGORIES, CHANNEL, videoSearch, type Category } from "@/data/channel";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { uploadsQuery } from "@/lib/feeds.queries";
+import { FeedStatus } from "@/components/feed-status";
+import { FeedError, FeedNotFound } from "@/components/feed-error";
 import { cn } from "@/lib/utils";
 
 type VideosSearch = { category?: Category };
@@ -32,11 +36,16 @@ export const Route = createFileRoute("/videos")({
   validateSearch: (search: Record<string, unknown>): VideosSearch => {
     return isCategory(search["category"]) ? { category: search["category"] } : {};
   },
+  loader: ({ context }) => context.queryClient.ensureQueryData(uploadsQuery()),
+  errorComponent: FeedError,
+  notFoundComponent: FeedNotFound,
   component: VideosPage,
 });
 
 function VideosPage() {
   const { category } = Route.useSearch();
+  const { data: feed } = useSuspenseQuery(uploadsQuery());
+  const VIDEOS = feed.videos;
   const active = category ?? "All";
   const shown = category ? VIDEOS.filter((video) => video.category === category) : VIDEOS;
 
@@ -51,8 +60,7 @@ function VideosPage() {
             Every upload
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            {VIDEOS.length} videos, {CATEGORIES.length} topics, zero lifestyle segments. Pick a
-            topic or watch the whole thing in order.
+            YouTube’s public feed shows up to 15 recent uploads. Titles, dates and available view counts come directly from YouTube. Counts may lag; a missing count is never shown as zero.
           </p>
         </div>
         <a
@@ -65,26 +73,8 @@ function VideosPage() {
         </a>
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-2">
-        {(["All", ...CATEGORIES] as const).map((option) => {
-          const isActive = option === active;
-          return (
-            <Link
-              key={option}
-              to="/videos"
-              search={videoSearch(option)}
-              className={cn(
-                "rounded-sm border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors",
-                isActive
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
-              )}
-            >
-              {option}
-            </Link>
-          );
-        })}
-      </div>
+      <p className="mt-6 text-sm text-muted-foreground">{VIDEOS.length} uploads returned · Checked {new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }).format(new Date(feed.checkedAt))} UTC</p>
+      <FeedStatus error={feed.error} empty={!VIDEOS.length} />
 
       {shown.length > 0 ? (
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -92,7 +82,7 @@ function VideosPage() {
             <VideoCard key={video.id} video={video} />
           ))}
         </div>
-      ) : (
+      ) : category && VIDEOS.length > 0 ? (
         <div className="mt-10 rounded-md border border-dashed border-border p-10 text-center">
           <p className="font-mono text-sm text-muted-foreground">
             Nothing filed under {active} yet.
@@ -106,7 +96,7 @@ function VideosPage() {
             Show everything
           </Link>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

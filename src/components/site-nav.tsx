@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, Youtube } from "lucide-react";
 
+import { AccountControl } from "./account-control";
 import { CHANNEL } from "@/data/channel";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +22,7 @@ export function SiteNav() {
           <span className="animate-blink font-mono text-lg text-primary">.</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-5 md:flex">
           <Link
             to="/"
             activeOptions={{ exact: true }}
@@ -33,6 +34,8 @@ export function SiteNav() {
           <Link to="/videos" activeProps={{ className: "text-primary" }} className={linkClass}>
             Videos
           </Link>
+          <Link to="/news" className={linkClass}>Tech news</Link>
+          <AccountControl />
           <Link to="/about" activeProps={{ className: "text-primary" }} className={linkClass}>
             About
           </Link>
@@ -71,6 +74,8 @@ export function SiteNav() {
           <Link to="/videos" className={cn(linkClass, "py-2")} onClick={() => setOpen(false)}>
             Videos
           </Link>
+          <Link to="/news" className={cn(linkClass, "py-2")} onClick={() => setOpen(false)}>Tech news</Link>
+          <AccountControl />
           <Link to="/about" className={cn(linkClass, "py-2")} onClick={() => setOpen(false)}>
             About
           </Link>

@@ -8,7 +8,11 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+
+import type { Session } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
+import { AuthContext } from "@/components/auth-context";
 
 import appCss from "../styles.css?url";
 import { SiteFooter } from "../components/site-footer";
@@ -132,9 +136,25 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const [session, setSession] = useState<Session | null>(null);
+  const [recovery, setRecovery] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, next) => {
+      setSession(next); setReady(true);
+      if (event === "PASSWORD_RECOVERY") setRecovery(true);
+      if (event === "SIGNED_OUT") setRecovery(false);
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      // Keep the auth callback synchronous; invalidate outside its auth lock.
+      queueMicrotask(() => { router.invalidate(); if (event !== "SIGNED_OUT") queryClient.invalidateQueries(); });
+    });
+    return () => subscription.unsubscribe();
+  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AuthContext.Provider value={{ session, ready, recovery }}>
       <div className="flex min-h-screen flex-col">
         <SiteNav />
         <main className="flex-1">
@@ -143,6 +163,7 @@ function RootComponent() {
         </main>
         <SiteFooter />
       </div>
+      </AuthContext.Provider>
     </QueryClientProvider>
   );
 }

@@ -1,15 +1,15 @@
 import { Play } from "lucide-react";
 
 import { CategoryChip } from "@/components/category-icon";
-import { CATEGORY_META, CHANNEL, type Video } from "@/data/channel";
+import { type Video } from "@/data/channel";
+import { formatPublished } from "@/lib/feeds";
 import { cn } from "@/lib/utils";
 
-export function VideoCard({ video, className }: { video: Video; className?: string }) {
-  const meta = CATEGORY_META[video.category];
+export function VideoCard({ video, className, priority = false }: { video: Video; className?: string; priority?: boolean }) {
 
   return (
     <a
-      href={CHANNEL.url}
+      href={`https://www.youtube.com/watch?v=${video.id}`}
       target="_blank"
       rel="noreferrer"
       className={cn(
@@ -18,35 +18,25 @@ export function VideoCard({ video, className }: { video: Video; className?: stri
       )}
     >
       <div className="relative aspect-video overflow-hidden border-b border-border bg-secondary">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `radial-gradient(120% 110% at 18% 0%, color-mix(in oklab, ${meta.cssVar} 26%, transparent), transparent 68%)`,
-          }}
-          aria-hidden
-        />
-        <div className="absolute inset-0 rule-grid opacity-60" aria-hidden />
+        <img src={video.thumbnail} alt="" width={480} height={270} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 flex items-center justify-center">
           <span className="flex h-11 w-11 items-center justify-center rounded-full border border-foreground/25 bg-background/80 transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
             <Play className="ml-0.5 h-4 w-4" aria-hidden />
           </span>
         </div>
-        <span className="absolute bottom-2 right-2 rounded-sm bg-background/90 px-1.5 py-0.5 font-mono text-[11px] text-foreground">
-          {video.duration}
-        </span>
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex items-center justify-between gap-2">
-          <CategoryChip category={video.category} />
-          <span className="font-mono text-[11px] text-muted-foreground">{video.views} views</span>
+          {video.category ? <CategoryChip category={video.category} /> : <span className="font-mono text-[11px] text-primary">YouTube upload</span>}
+          <span className="font-mono text-[11px] text-muted-foreground">{video.views === null ? "Views unavailable" : `${new Intl.NumberFormat("en-US").format(Number(video.views))} views`}</span>
         </div>
         <h3 className="font-display text-lg leading-snug font-semibold text-foreground">
           {video.title}
         </h3>
-        <p className="text-sm leading-relaxed text-muted-foreground">{video.description}</p>
+        <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{video.description}</p>
         <p className="mt-auto font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-          {video.series} · {video.published}
+          {formatPublished(video.published)}
         </p>
       </div>
     </a>

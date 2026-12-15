@@ -1,9 +1,7 @@
 # TechElodeon
 
-- [x] Channel URL: https://www.youtube.com/@techelodeon
-- [x] Vibe: clean light editorial (off-white paper, ink text, one bright accent)
-- [x] Home page: hero, topic index, latest videos, series, tech-only promise, subscribe band
-- [x] Videos page with category filter
-- [x] About page
-- [x] Tech-only rule test
-- [ ] Swap placeholder video metadata for real uploads once the user shares them
+- [ ] Replace placeholder videos everywhere with real YouTube uploads and honest feed availability.
+- [ ] Help with YouTube API-key setup; investigate a public-feed option without a key.
+- [ ] Add live tech-news headlines with source links.
+- [ ] Add sign-in, signup, password reset, and sign-out (waiting on profile-data decision).
+- [ ] Verify pages, feed mapping tests, and account flows.

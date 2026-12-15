@@ -1,17 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Youtube } from "lucide-react";
 
-import { CategoryChip } from "@/components/category-icon";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { uploadsQuery, newsQuery } from "@/lib/feeds.queries";
+import { FeedStatus } from "@/components/feed-status";
+import { NewsList } from "@/components/news-list";
+import { FeedError, FeedNotFound } from "@/components/feed-error";
 import { VideoCard } from "@/components/video-card";
 import {
   CATEGORIES,
   CATEGORY_META,
   CHANNEL,
-  EPISODE_TOTAL,
-  LATEST_VIDEOS,
-  SERIES,
-  VIDEOS,
-  countFor,
   videoSearch,
 } from "@/data/channel";
 
@@ -28,21 +27,17 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Home lab builds, local AI, networking, security and dev tools. New upload every Saturday, 09:00.",
+          "Tech-only videos and the latest technology headlines.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: async ({ context }) => { await Promise.all([context.queryClient.ensureQueryData(uploadsQuery()), context.queryClient.ensureQueryData(newsQuery())]); },
+  errorComponent: FeedError,
+  notFoundComponent: FeedNotFound,
   component: Index,
 });
-
-const STATS = [
-  { value: String(VIDEOS.length), label: "Uploads" },
-  { value: String(CATEGORIES.length), label: "Topics" },
-  { value: String(EPISODE_TOTAL), label: "Series episodes" },
-  { value: "1", label: "Rule: tech only" },
-];
 
 const PROMISES = [
   {
@@ -76,7 +71,11 @@ function SectionHeading({ index, title, note }: { index: string; title: string; 
 }
 
 function Index() {
-  const featured = LATEST_VIDEOS[0];
+  const { data: feed } = useSuspenseQuery(uploadsQuery());
+  const { data: news } = useSuspenseQuery(newsQuery());
+  const latest = feed.videos.slice(0, 6);
+  const featured = latest[0];
+  const stats = [{ value: String(feed.videos.length), label: "Feed uploads" }, { value: String(CATEGORIES.length), label: "Tech topics" }, { value: "1", label: "Rule: tech only" }];
 
   return (
     <div>
@@ -114,8 +113,8 @@ function Index() {
               </Link>
             </div>
 
-            <dl className="mt-14 grid grid-cols-2 gap-8 border-t border-border pt-8 sm:grid-cols-4">
-              {STATS.map((stat) => (
+            <dl className="mt-14 grid grid-cols-2 gap-8 border-t border-border pt-8 sm:grid-cols-3">
+              {stats.map((stat) => (
                 <div key={stat.label}>
                   <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                     {stat.label}
@@ -134,9 +133,9 @@ function Index() {
                 <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
                   Latest upload
                 </p>
-                <VideoCard video={featured} />
+                <VideoCard video={featured} priority />
               </div>
-            ) : null}
+            ) : <FeedStatus error={feed.error} empty />}
           </div>
         </div>
       </section>
@@ -158,16 +157,17 @@ function Index() {
                 aria-hidden
               />
               {category}
-              <span className="text-muted-foreground">{countFor(category)}</span>
+              
             </Link>
           ))}
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-16">
-        <SectionHeading index="01" title="Latest uploads" note="New every Saturday" />
+        <SectionHeading index="01" title="Latest uploads" note="Direct from YouTube" />
+        <FeedStatus error={feed.error} empty={!feed.videos.length} />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {LATEST_VIDEOS.map((video) => (
+          {latest.map((video) => (
             <VideoCard key={video.id} video={video} />
           ))}
         </div>
@@ -176,7 +176,7 @@ function Index() {
             to="/videos"
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80"
           >
-            See all {VIDEOS.length} videos
+            Browse all uploads
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
@@ -184,33 +184,9 @@ function Index() {
 
       <section className="border-y border-border bg-card">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <SectionHeading index="02" title="Series" note="Watch in order" />
-          <ol className="mt-8 divide-y divide-border">
-            {SERIES.map((series, position) => (
-              <li
-                key={series.name}
-                className="grid gap-4 py-6 md:grid-cols-[auto_1fr_auto] md:items-baseline md:gap-8"
-              >
-                <span className="font-mono text-xs text-muted-foreground">
-                  {String(position + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-display text-2xl font-semibold text-foreground">
-                    {series.name}
-                  </h3>
-                  <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                    {series.blurb}
-                  </p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <CategoryChip category={series.category} />
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {series.episodes} episodes
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <SectionHeading index="02" title="Tech news" note="Headlines from Engadget" />
+          <NewsList feed={{ ...news, stories: news.stories.slice(0, 4) }} />
+          <Link to="/news" className="mt-6 inline-flex text-sm text-primary">All tech headlines →</Link>
         </div>
       </section>
 
