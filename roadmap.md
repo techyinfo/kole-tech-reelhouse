@@ -14,5 +14,5 @@ Verification limit: signup email delivery, successful password recovery, and com
 - [x] Add email-link sign-in using built-in authentication emails while code emails await sender setup.
 - [ ] Send typed login codes from the requested hello@techelodeon.dev address: waits for owned sender-domain setup and verification.
 - [ ] Create the requested hello@techelodeon.dev inbox: needs domain ownership and a mailbox provider; sender verification alone does not create an inbox.
-- [ ] Add daily/weekly/monthly newsletter emails: needs a dedicated marketing-email service connection and confirmed sender. Do not send news digests through Lovable app emails.
+- [ ] Add daily/weekly/monthly newsletter emails: needs a Mailchimp Marketing connection (the first connection was interrupted) and confirmed sender. Mailchimp setup steps have been explained. Do not send news digests through Lovable app emails.
 - [ ] Add free, signed-in AI help for game creation, web search, and tech questions: conversation layout and history choices are pending; prepare SDK and search support meanwhile.
