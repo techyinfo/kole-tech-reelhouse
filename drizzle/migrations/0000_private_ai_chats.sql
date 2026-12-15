@@ -1,0 +1,11 @@
+CREATE TABLE public.ai_threads (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, title text NOT NULL DEFAULT 'New chat', created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), UNIQUE(id,user_id));
+CREATE INDEX ai_threads_owner_updated ON public.ai_threads(user_id,updated_at DESC,id);
+CREATE TABLE public.ai_messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), thread_id uuid NOT NULL, user_id uuid NOT NULL, role text NOT NULL CHECK(role IN ('user','assistant')), parts jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), FOREIGN KEY(thread_id,user_id) REFERENCES public.ai_threads(id,user_id) ON DELETE CASCADE);
+CREATE INDEX ai_messages_thread_created ON public.ai_messages(thread_id,created_at,id);
+CREATE INDEX ai_messages_owner ON public.ai_messages(user_id);
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.ai_threads, public.ai_messages TO authenticated;
+GRANT ALL ON public.ai_threads, public.ai_messages TO service_role;
+ALTER TABLE public.ai_threads ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.ai_messages ENABLE ROW LEVEL SECURITY;
+CREATE POLICY threads_owner ON public.ai_threads FOR ALL TO authenticated USING ((select auth.uid())=user_id) WITH CHECK ((select auth.uid())=user_id);
+CREATE POLICY messages_owner ON public.ai_messages FOR ALL TO authenticated USING ((select auth.uid())=user_id) WITH CHECK ((select auth.uid())=user_id);

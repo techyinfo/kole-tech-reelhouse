@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797359730268,
+      "tag": "0000_private_ai_chats",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797359795247,
+      "tag": "0001_index_chat_ownership",
+      "breakpoints": true
+    }
+  ]
 }

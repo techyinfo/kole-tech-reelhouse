@@ -1,0 +1,1 @@
+CREATE INDEX ai_messages_thread_owner ON public.ai_messages(thread_id,user_id);

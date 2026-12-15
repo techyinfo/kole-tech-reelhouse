@@ -22,7 +22,7 @@ export function SiteNav() {
           <span className="animate-blink font-mono text-lg text-primary">.</span>
         </Link>
 
-        <nav className="hidden items-center gap-5 md:flex">
+        <nav className="hidden items-center gap-3 lg:gap-5 md:flex">
           <Link
             to="/"
             activeOptions={{ exact: true }}
@@ -35,6 +35,7 @@ export function SiteNav() {
             Videos
           </Link>
           <Link to="/news" className={linkClass}>Tech news</Link>
+          <Link to="/ai" className={linkClass} onClick={() => setOpen(false)}>AI helper</Link>
           <AccountControl />
           <Link to="/about" activeProps={{ className: "text-primary" }} className={linkClass}>
             About
@@ -75,6 +76,7 @@ export function SiteNav() {
             Videos
           </Link>
           <Link to="/news" className={cn(linkClass, "py-2")} onClick={() => setOpen(false)}>Tech news</Link>
+          <Link to="/ai" className={linkClass} onClick={() => setOpen(false)}>AI helper</Link>
           <AccountControl />
           <Link to="/about" className={cn(linkClass, "py-2")} onClick={() => setOpen(false)}>
             About

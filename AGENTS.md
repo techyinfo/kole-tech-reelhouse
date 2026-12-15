@@ -35,3 +35,6 @@ use the editor.
 - Keep site pages public; accounts provide sign-in without gating videos or news.
 - Own one auth-state subscription at the root, with query cache teardown before sign-out to avoid stale private data.
 - Email-link sign-in requires an existing account; keep registration explicit and only offer typed email codes once custom auth templates deliver them.
+- AI chat URLs identify separate account-owned threads; persist message parts in Cloud with owner-only RLS and verify ownership before inference.
+- Use the Gateway SDK Responses stream with native web search, bounded recent context, safe source links, and no automatic inference replay.
+- Compose the chat transcript, composer, markdown, and collapsed search activity from AI Elements; signed-out pages show only a sign-in invitation.
