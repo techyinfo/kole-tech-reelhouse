@@ -38,3 +38,5 @@ use the editor.
 - AI chat URLs identify separate account-owned threads; persist message parts in Cloud with owner-only RLS and verify ownership before inference.
 - Use the Gateway SDK Responses stream with native web search, bounded recent context, safe source links, and no automatic inference replay.
 - Compose the chat transcript, composer, markdown, and collapsed search activity from AI Elements; signed-out pages show only a sign-in invitation.
+- Keep signed-in account controls on the public account screen; require current-password input for password changes and clear query caches before global sign-out to protect private history.
+- Permanent deletion requires exact confirmation and a revalidated caller; delete owner-scoped chats before the server-only account removal and report partial failures honestly.

@@ -11,6 +11,13 @@ describe("Real YouTube metadata", () => {
   it("rejects invalid upstream content", () => { expect(() => parseYouTubeFeed('<html>blocked</html>')).toThrow(); });
 });
 describe("Original tech news sources", () => {
+  it("includes more than twelve real headlines but bounds the list at thirty, newest first", () => {
+    const entries = Array.from({ length: 35 }, (_, i) => `<item><title>Story ${i}</title><link>https://www.engadget.com/story-${i}</link><pubDate>${new Date(Date.UTC(2026, 11, 1, i)).toUTCString()}</pubDate></item>`).join("");
+    const stories = parseNewsFeed(`<rss><channel><title>Engadget</title>${entries}</channel></rss>`);
+    expect(stories).toHaveLength(30);
+    expect(stories[0]?.title).toBe("Story 34");
+    expect(stories[29]?.title).toBe("Story 5");
+  });
   it("keeps genuine Engadget headlines and rejects unsafe article links", () => {
     const item = (url: string) => `<item><title>New chip announced</title><link>${url}</link><pubDate>Tue, 15 Dec 2026 10:00:00 GMT</pubDate></item>`;
     expect(parseNewsFeed(`<rss><channel><title>Engadget</title>${item("https://www.engadget.com/new-chip")}${item("javascript:alert(1)")}</channel></rss>`)).toEqual([{ id: "https://www.engadget.com/new-chip", title: "New chip announced", url: "https://www.engadget.com/new-chip", published: "Tue, 15 Dec 2026 10:00:00 GMT" }]);

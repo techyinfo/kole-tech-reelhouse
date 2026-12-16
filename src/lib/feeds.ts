@@ -45,7 +45,7 @@ export function parseNewsFeed(xml: string): NewsStory[] {
     } catch { return []; }
     if (!title || !Number.isFinite(Date.parse(published))) return [];
     return [{ id: url, title, url, published }];
-  }).sort((a, b) => Date.parse(b.published) - Date.parse(a.published)).slice(0, 12);
+  }).sort((a, b) => Date.parse(b.published) - Date.parse(a.published)).slice(0, 30);
 }
 export function formatPublished(value: string): string {
   return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(value));

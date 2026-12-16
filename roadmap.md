@@ -18,3 +18,9 @@ Verification limit: signup email delivery, successful password recovery, and com
 - [x] Verify real game guidance, web search with sources, two-chat reload restoration, and signed-out inference rejection using a temporary test account.
 
 - [ ] Account-security email notices (not newsletters): confirm available security events and sender setup; do not promise detection of a stolen password.
+
+## Current account and news request
+- [ ] Add signed-in account settings for password, email changes, and signing out all sessions; verify controls.
+- [ ] Expand the website news list with real feed headlines and verify its bounded limit.
+- [ ] Add permanent account and saved-chat deletion with explicit confirmation; verify using a temporary test user.
+- [ ] Help choose a mailbox service and confirm techelodeon.dev ownership before inbox provisioning.

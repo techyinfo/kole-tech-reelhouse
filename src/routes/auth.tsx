@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/components/auth-context";
 import { AccountControl } from "@/components/account-control";
+import { AccountSettings } from "@/components/account-settings";
 import { z } from "zod";
 import { signInLinkOptions } from "@/lib/auth-options";
 export const Route = createFileRoute("/auth")({
@@ -56,7 +57,7 @@ function AuthPage() {
   return <div className="mx-auto max-w-md px-6 py-16">
     <p className="font-mono text-xs uppercase tracking-widest text-primary">TechElodeon account</p>
     <h1 className="mt-3 font-display text-4xl font-semibold">{session ? "You’re signed in" : mode === "signup" ? "Create a free account" : mode === "forgot" ? "Reset your password" : mode === "link" ? "Sign in by email" : "Welcome back"}</h1>
-    {!ready ? <p className="mt-6" role="status">Checking your session…</p> : session ? <div className="mt-8 space-y-6"><p className="break-words text-muted-foreground">Signed in as {session.user.email}</p><AccountControl /><Link to="/videos" className="block text-primary">Browse the library →</Link></div> : <>
+    {!ready ? <p className="mt-6" role="status">Checking your session…</p> : session ? <div className="mt-8 space-y-6"><p className="break-words text-muted-foreground">Signed in as {session.user.email}</p><AccountControl /><Link to="/videos" className="block text-primary">Browse the library →</Link><AccountSettings email={session.user.email ?? "Unavailable"} /></div> : <>
       <p className="mt-4 text-sm text-muted-foreground">Videos and tech news are free to browse without signing in. No profile details are required.</p>
       <nav aria-label="Account options" className="mt-6 grid grid-cols-2 gap-2">
         <Link to="/auth" search={{ mode: "signin" }} aria-current={mode === "signin" ? "page" : undefined} className={mode === "signin" ? "rounded-md bg-primary px-4 py-3 text-center text-sm text-primary-foreground" : "rounded-md border border-border px-4 py-3 text-center text-sm"} onClick={() => { setError(""); setNotice(""); setPassword(""); }}>Sign in</Link>
