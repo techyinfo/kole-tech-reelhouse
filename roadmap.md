@@ -1,5 +1,11 @@
 # TechElodeon
 
+## AI controls request
+- [x] Make existing account settings easy to open from navigation and the AI workspace.
+- [x] Add a tab strip for switching between existing saved chats.
+- [ ] Microphone: waiting for the choice between dictated text and live voice conversation.
+- [ ] Confirm whether new tabs should be in the AI or separate browser tabs, and which AI improvement matters most.
+
 - [x] Replace placeholder videos everywhere with real public YouTube feed data and honest availability.
 - [x] Explain YouTube API-key setup and connect the public-feed option without a key.
 - [x] Add live Engadget tech-news headlines with source links.

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Plus, Globe, MessageSquare, Code2 } from "lucide-react";
+import { Plus, Globe, MessageSquare, Code2, Settings } from "lucide-react";
 import { useAuth } from "./auth-context";
 import { supabase } from "@/integrations/supabase/client";
 import { listChats, createChat, readChat } from "@/lib/chat.functions";
@@ -238,6 +238,9 @@ function SignedInWorkspace({ userId, threadId }: { userId: string; threadId?: st
         <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
           Your private chats
         </p>
+        <Button asChild variant="outline" className="mb-3 w-full">
+          <Link to="/auth"><Settings className="size-4" aria-hidden="true" />Account settings</Link>
+        </Button>
         <Button
           className="w-full"
           disabled={newChat.isPending || busy}
@@ -287,6 +290,13 @@ function SignedInWorkspace({ userId, threadId }: { userId: string; threadId?: st
         )}
       </aside>
       <section className="min-w-0">
+        <nav aria-label="Chat tabs" className="mb-5 flex items-center gap-2 overflow-x-auto border-b border-border pb-3">
+          <Link to="/ai" activeOptions={{ exact: true }} aria-current={!threadId ? "page" : undefined} className={`shrink-0 rounded-md px-3 py-2 text-sm ${!threadId ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>Chat home</Link>
+          {threads.data?.pages.flatMap((page) => page.threads).map((thread) => (
+            <Link key={thread.id} to="/ai/$threadId" params={{ threadId: thread.id }} aria-current={threadId === thread.id ? "page" : undefined} className={`max-w-48 shrink-0 truncate rounded-md px-3 py-2 text-sm ${threadId === thread.id ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{thread.title}</Link>
+          ))}
+          <Button type="button" variant="outline" size="sm" disabled={newChat.isPending || busy} onClick={() => newChat.mutate()} aria-label="Create new chat tab"><Plus className="size-4" aria-hidden="true" />New chat</Button>
+        </nav>
         <div className="mb-5 flex items-start gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-primary text-primary">
             <Code2 aria-hidden="true" />
