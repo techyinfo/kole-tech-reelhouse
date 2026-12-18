@@ -30,3 +30,9 @@ Verification limit: signup email delivery, successful password recovery, and com
 - [ ] Expand the website news list with real feed headlines and verify its bounded limit.
 - [ ] Add permanent account and saved-chat deletion with explicit confirmation; verify using a temporary test user.
 - [ ] Help choose a mailbox service and confirm techelodeon.dev ownership before inbox provisioning.
+
+## DNSExit and GitHub Pages login request
+- [x] Check techelodeon.2bd.net: resolves to 79.216.89.15; HTTP and HTTPS connection attempts fail.
+- [x] Exercise current login: invalid credentials show an error; reset-password navigation and AI sign-in invitation open correctly.
+- [ ] Connect the DNSExit address to the intended host: needs the actual GitHub Pages URL and access to DNSExit settings. Preserve server-side AI, news, and account operations; GitHub Pages alone cannot run them.
+- [ ] Reproduce and fix the reported login/AI failure on the external site: waits for its URL and the pending login-problem answer.
