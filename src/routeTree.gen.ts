@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiRouteImport } from './routes/ai'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as GamesRouteImport } from './routes/games'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as VideosRouteImport } from './routes/videos'
@@ -38,6 +39,11 @@ const AiRoute = AiRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesRoute = GamesRouteImport.update({
+  id: '/games',
+  path: '/games',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsRoute = NewsRouteImport.update({
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/ai': typeof AiRouteWithChildren
   '/auth': typeof AuthRoute
+  '/games': typeof GamesRoute
   '/news': typeof NewsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/videos': typeof VideosRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/games': typeof GamesRoute
   '/news': typeof NewsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/videos': typeof VideosRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/ai': typeof AiRouteWithChildren
   '/auth': typeof AuthRoute
+  '/games': typeof GamesRoute
   '/news': typeof NewsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/videos': typeof VideosRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai'
     | '/auth'
+    | '/games'
     | '/news'
     | '/reset-password'
     | '/videos'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/games'
     | '/news'
     | '/reset-password'
     | '/videos'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/ai'
     | '/auth'
+    | '/games'
     | '/news'
     | '/reset-password'
     | '/videos'
@@ -150,6 +162,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AiRoute: typeof AiRouteWithChildren
   AuthRoute: typeof AuthRoute
+  GamesRoute: typeof GamesRoute
   NewsRoute: typeof NewsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   VideosRoute: typeof VideosRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games': {
+      id: '/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof GamesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news': {
@@ -248,6 +268,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AiRoute: AiRouteWithChildren,
   AuthRoute: AuthRoute,
+  GamesRoute: GamesRoute,
   NewsRoute: NewsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   VideosRoute: VideosRoute,

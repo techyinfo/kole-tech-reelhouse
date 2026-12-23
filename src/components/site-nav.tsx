@@ -35,6 +35,7 @@ export function SiteNav() {
             Videos
           </Link>
           <Link to="/news" className={linkClass}>Tech news</Link>
+          <Link to="/games" activeProps={{ className: "text-primary" }} className={linkClass}>Games</Link>
           <Link to="/ai" className={linkClass} onClick={() => setOpen(false)}>AI helper</Link>
           <AccountControl />
           <Link to="/about" activeProps={{ className: "text-primary" }} className={linkClass}>
@@ -76,6 +77,7 @@ export function SiteNav() {
             Videos
           </Link>
           <Link to="/news" className={cn(linkClass, "py-2")} onClick={() => setOpen(false)}>Tech news</Link>
+          <Link to="/games" className={cn(linkClass, "py-2")} onClick={() => setOpen(false)}>Games</Link>
           <Link to="/ai" className={linkClass} onClick={() => setOpen(false)}>AI helper</Link>
           <AccountControl />
           <Link to="/about" className={cn(linkClass, "py-2")} onClick={() => setOpen(false)}>

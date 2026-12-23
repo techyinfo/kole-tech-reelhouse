@@ -11,38 +11,21 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Hex mirror of the RGB channels in global.css — change a token in both places.
+// Idea: a pocket bench of chips to flip. Display type is Fraunces; chip markings are JetBrains Mono.
+export const fonts = { display: "Fraunces_600SemiBold", chip: "JetBrainsMono_600SemiBold" } as const;
+
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
-    card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
-    primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
-    destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    background: "#ffffff", foreground: "#181a21", card: "#f4f4f6", cardForeground: "#181a21",
+    primary: "#c8361b", primaryForeground: "#ffffff", secondary: "#ededf0", secondaryForeground: "#181a21",
+    muted: "#ededf0", mutedForeground: "#5c5e68", destructive: "#b00020", destructiveForeground: "#ffffff",
+    border: "#e4e4e8", input: "#ededf0",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
+    background: "#0e0f12", foreground: "#f5f4f0", card: "#1b1d22", cardForeground: "#f5f4f0",
+    primary: "#f0603f", primaryForeground: "#1a0a06", secondary: "#26282f", secondaryForeground: "#f5f4f0",
+    muted: "#26282f", mutedForeground: "#a0a2ac", destructive: "#ff6361", destructiveForeground: "#1a0a06",
+    border: "#30323a", input: "#26282f",
   },
 } as const;
 

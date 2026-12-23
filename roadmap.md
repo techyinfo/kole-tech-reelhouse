@@ -1,5 +1,12 @@
 # TechElodeon
 
+## Games and phone app request
+- [x] Add and verify playable tech-themed website games (Tech Match, Binary Builder) on desktop and phone sizes.
+- [x] Create the TechElodeon phone app with both games and links that open the website's videos, news, AI helper and account; checked in Quick view only.
+- [ ] Show videos, news, AI helper and account natively inside the phone app instead of opening the website: continue next turn, once the phone app's account connection file has been generated.
+- [ ] Install on a real iPhone or Android phone and release through the App Store and Google Play: needs the owner's paid Apple and Google developer accounts. No standalone APK file is delivered from here.
+- [ ] Publish the website so the new Games page appears on the public address.
+
 ## AI controls request
 - [x] Make existing account settings easy to open from navigation and the AI workspace.
 - [x] Add a tab strip for switching between existing saved chats.

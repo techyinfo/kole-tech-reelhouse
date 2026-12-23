@@ -111,6 +111,7 @@ function Index() {
                 Browse the library
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
+              <Link to="/games" className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground">Play tech games <ArrowRight className="h-4 w-4" aria-hidden /></Link>
             </div>
 
             <dl className="mt-14 grid grid-cols-2 gap-8 border-t border-border pt-8 sm:grid-cols-3">

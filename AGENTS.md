@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App decisions
+- Keep game rules in a pure client-safe module with unit tests; game components own only visit-scoped play state so games need no account or server calls.
 - Fetch public external feeds in server functions with bounded requests; keep feed parsing pure and tested so upstream failures never produce invented content.
 - The YouTube library uses the channel's public Atom feed; label its recent-upload limit and missing statistics instead of implying a complete catalog.
 - Keep site pages public; accounts provide sign-in without gating videos or news.
@@ -40,3 +41,5 @@ use the editor.
 - Compose the chat transcript, composer, markdown, and collapsed search activity from AI Elements; signed-out pages show only a sign-in invitation.
 - Keep signed-in account controls on the public account screen; require current-password input for password changes and clear query caches before global sign-out to protect private history.
 - Permanent deletion requires exact confirmation and a revalidated caller; delete owner-scoped chats before the server-only account removal and report partial failures honestly.
+- The phone app lives in `expo/` beside the web app and shares its backend; game rules are mirrored in `expo/lib/games.ts` because the two bundles cannot import each other, so change both together.
+- Until the phone app has its generated backend client, it reaches server-backed sections by opening the published website in the in-app browser rather than calling the backend directly.
