@@ -32,7 +32,8 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "app.koletechreelhouse.jq38mv"
+      "package": "app.koletechreelhouse.jq38mv",
+      "versionCode": 2
     }
   }
 }
