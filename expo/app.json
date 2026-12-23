@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Kole Tech Reelhouse",
+    "slug": "p93c267d2974542c8bd13ca3adb65d64d",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p93c267d2974542c8bd13ca3adb65d64d",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.koletechreelhouse.jq38mv"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.koletechreelhouse.jq38mv"
+    }
+  }
+}
