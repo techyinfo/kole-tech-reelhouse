@@ -1,0 +1,30 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "TechElodeon",
+        "subtitle": "Discover more from TechElodeon",
+        "description": "TechElodeon is a simple home for everything the TechElodeon team publishes.\n\nOpen the app and you land on a clean home screen with a \"More from TechElodeon\" section, so you can move on to the content you want without hunting for it.\n\nThe design is built around readable typography, smooth animations, and subtle haptic feedback, so every tap feels polished and responsive.\n\nIf you ever land on a page that does not exist, a clear \"Go to home screen\" button brings you straight back.\n\nDownload it and see what is new.",
+        "keywords": [
+          "tech",
+          "updates",
+          "explore",
+          "content",
+          "apps",
+          "home"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "TechElodeon",
+        "shortDescription": "Explore more from TechElodeon in a clean, smooth, easy-to-use app.",
+        "fullDescription": "TechElodeon brings everything the team publishes into one simple app. Open it and you arrive at a clean home screen with a \"More from TechElodeon\" section, ready to explore.\n\nThe interface focuses on readability. Elegant typography, smooth animations, and gentle haptic feedback make each interaction feel responsive and polished.\n\nNavigation stays simple. If you reach a page that cannot be found, a single \"Go to home screen\" button takes you right back to the start, so you never get lost.\n\nThe app is lightweight and designed to be quick to open and easy to use. It is a straightforward way to discover content, stay connected, and see what is new.\n\nInstall it to start exploring."
+      }
+    }
+  }
+}
