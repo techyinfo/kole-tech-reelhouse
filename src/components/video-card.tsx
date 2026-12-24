@@ -13,14 +13,14 @@ export function VideoCard({ video, className, priority = false }: { video: Video
       target="_blank"
       rel="noreferrer"
       className={cn(
-        "group flex flex-col overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-primary/60",
+        "group flex flex-col overflow-hidden rounded-xl border-2 border-foreground bg-card shadow-pop transition-transform hover:-translate-y-1",
         className,
       )}
     >
-      <div className="relative aspect-video overflow-hidden border-b border-border bg-secondary">
+      <div className="relative aspect-video overflow-hidden border-b-2 border-foreground bg-secondary">
         <img src={video.thumbnail} alt="" width={480} height={270} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-foreground/25 bg-background/80 transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-foreground bg-primary text-primary-foreground shadow-pop-sm transition-transform group-hover:scale-110">
             <Play className="ml-0.5 h-4 w-4" aria-hidden />
           </span>
         </div>
@@ -31,7 +31,7 @@ export function VideoCard({ video, className, priority = false }: { video: Video
           {video.category ? <CategoryChip category={video.category} /> : <span className="font-mono text-[11px] text-primary">YouTube upload</span>}
           <span className="font-mono text-[11px] text-muted-foreground">{video.views === null ? "Views unavailable" : `${new Intl.NumberFormat("en-US").format(Number(video.views))} views`}</span>
         </div>
-        <h3 className="font-display text-lg leading-snug font-semibold text-foreground">
+        <h3 className="font-display text-lg leading-snug font-bold text-foreground">
           {video.title}
         </h3>
         <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{video.description}</p>

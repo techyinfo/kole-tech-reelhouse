@@ -5,10 +5,10 @@ import { CATEGORIES, CHANNEL } from "@/data/channel";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-card">
+    <footer className="border-t-2 border-foreground bg-card">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <span className="font-display text-xl font-semibold tracking-tight text-foreground">
+          <span className="font-display text-2xl font-extrabold tracking-tight text-foreground">
             Tech<span className="text-primary">Elodeon</span>
           </span>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">

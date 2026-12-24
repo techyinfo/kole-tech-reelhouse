@@ -19,9 +19,9 @@ export function AccountControl() {
     } catch { setError("Couldn’t sign out. Please try again."); }
     finally { setBusy(false); }
   }
-  return <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-    <Link to="/auth" className="text-primary">{session ? "Account settings" : "Sign in"}</Link>
-    {!session && <Link to="/auth" search={{ mode: "signup" }} className="rounded-sm bg-primary px-3 py-2 text-primary-foreground">Sign up free</Link>}
+  return <div className="flex flex-wrap items-center gap-2 px-3 text-sm font-semibold">
+    <Link to="/auth" className="underline decoration-primary decoration-2 underline-offset-4">{session ? "Account settings" : "Sign in"}</Link>
+    {!session && <Link to="/auth" search={{ mode: "signup" }} className="rounded-full border-2 border-foreground bg-primary px-3 py-1.5 text-primary-foreground">Sign up free</Link>}
     {session && <button disabled={busy} type="button" onClick={signOut}>{busy ? "Signing out…" : "Sign out"}</button>}
     {error && <p role="alert">{error}</p>}
   </div>;

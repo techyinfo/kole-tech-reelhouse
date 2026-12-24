@@ -37,7 +37,7 @@ export function GameArcade() {
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-2">
-      <section aria-labelledby="memory-title" className="rounded-md border border-border bg-card p-5 sm:p-8">
+      <section aria-labelledby="memory-title" className="rounded-xl border-2 border-foreground bg-card p-5 shadow-pop sm:p-8">
         <div className="flex items-center gap-3 text-primary"><Cpu aria-hidden className="h-5 w-5" /><span className="font-mono text-xs uppercase tracking-widest">01 / Memory</span></div>
         <h2 id="memory-title" className="mt-4 font-display text-3xl font-semibold">Tech Match</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Flip two cards and find matching tech pairs. No clock, no rush. Use touch or your keyboard.</p>
@@ -55,7 +55,7 @@ export function GameArcade() {
         <button type="button" onClick={restartMemory} className={`${deck.length ? "mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-primary" : `${buttonClass} mt-6`}`}><RotateCcw aria-hidden className="h-4 w-4" />{deck.length ? "Restart Tech Match" : "Start Tech Match"}</button>
       </section>
 
-      <section aria-labelledby="binary-title" className="rounded-md border border-border bg-card p-5 sm:p-8">
+      <section aria-labelledby="binary-title" className="rounded-xl border-2 border-foreground bg-card p-5 shadow-pop sm:p-8">
         <div className="flex items-center gap-3 text-primary"><Binary aria-hidden className="h-5 w-5" /><span className="font-mono text-xs uppercase tracking-widest">02 / Logic</span></div>
         <h2 id="binary-title" className="mt-4 font-display text-3xl font-semibold">Binary Builder</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Computers count with ones and zeros. Turn bits on so their values add up to the target. Solve all five challenges.</p>

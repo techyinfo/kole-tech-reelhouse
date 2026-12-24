@@ -56,13 +56,13 @@ const PROMISES = [
 
 function SectionHeading({ index, title, note }: { index: string; title: string; note?: string }) {
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-4">
-      <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
-        <span className="mr-3 font-mono text-sm font-normal text-primary">{index}</span>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h2 className="flex items-center font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+        <span className="mr-3 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-foreground bg-primary font-mono text-xs font-bold text-primary-foreground">{index}</span>
         {title}
       </h2>
       {note ? (
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+        <p className="rounded-full border-2 border-foreground bg-card px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground">
           {note}
         </p>
       ) : null}
@@ -79,18 +79,18 @@ function Index() {
 
   return (
     <div>
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-6xl gap-14 px-6 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-24">
+      <section className="border-b-2 border-foreground bg-primary text-primary-foreground">
+        <div className="mx-auto grid max-w-6xl gap-14 px-6 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-24">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-primary">
+            <p className="inline-flex rounded-full border-2 border-foreground bg-background px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-foreground">
               Tech only · {CHANNEL.handle}
             </p>
-            <h1 className="mt-6 font-display text-5xl leading-[1.03] font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+            <h1 className="mt-6 font-display text-6xl leading-[0.95] font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
               Tech,
               <br />
               nothing else.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed font-medium">
               {CHANNEL.blurb}
             </p>
 
@@ -99,28 +99,28 @@ function Index() {
                 href={CHANNEL.subscribeUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-foreground px-5 py-3 text-sm font-bold text-background transition-transform hover:-translate-y-0.5"
               >
                 <Youtube className="h-4 w-4" aria-hidden />
                 Subscribe on YouTube
               </a>
               <Link
                 to="/videos"
-                className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-5 py-3 text-sm font-bold text-foreground shadow-pop-sm transition-transform hover:-translate-y-0.5"
               >
                 Browse the library
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-              <Link to="/games" className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground">Play tech games <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link to="/games" className="inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-5 py-3 text-sm font-bold text-foreground shadow-pop-sm transition-transform hover:-translate-y-0.5">Play tech games <ArrowRight className="h-4 w-4" aria-hidden /></Link>
             </div>
 
-            <dl className="mt-14 grid grid-cols-2 gap-8 border-t border-border pt-8 sm:grid-cols-3">
+            <dl className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                <div key={stat.label} className="flex flex-col-reverse rounded-xl border-2 border-foreground bg-background p-4 text-foreground shadow-pop-sm">
+                  <dt className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                     {stat.label}
                   </dt>
-                  <dd className="mt-2 font-display text-3xl font-semibold text-foreground">
+                  <dd className="font-display text-3xl font-extrabold text-foreground">
                     {stat.value}
                   </dd>
                 </div>
@@ -128,10 +128,10 @@ function Index() {
             </dl>
           </div>
 
-          <div className="lg:pl-6">
+          <div className="text-foreground lg:rotate-2 lg:pl-6">
             {featured ? (
               <div>
-                <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                <p className="mb-3 inline-flex rounded-full border-2 border-foreground bg-foreground px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-background">
                   Latest upload
                 </p>
                 <VideoCard video={featured} priority />
@@ -141,8 +141,8 @@ function Index() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-card">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-10 gap-y-3 px-6 py-5">
+      <section className="border-b-2 border-foreground bg-card">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-3 px-6 py-5">
           <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
             Index
           </span>
@@ -151,7 +151,7 @@ function Index() {
               key={category}
               to="/videos"
               search={videoSearch(category)}
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-foreground transition-colors hover:text-primary"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-background px-3 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
             >
               <span
                 className={`h-1.5 w-1.5 rounded-full ${CATEGORY_META[category].dot}`}
@@ -175,7 +175,7 @@ function Index() {
         <div className="mt-10">
           <Link
             to="/videos"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-primary transition-opacity hover:opacity-80"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-5 py-3 text-sm font-bold text-foreground shadow-pop-sm transition-transform hover:-translate-y-0.5"
           >
             Browse all uploads
             <ArrowRight className="h-4 w-4" aria-hidden />
@@ -183,20 +183,20 @@ function Index() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-card">
+      <section className="border-y-2 border-foreground bg-accent">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <SectionHeading index="02" title="Tech news" note="Headlines from Engadget" />
           <NewsList feed={{ ...news, stories: news.stories.slice(0, 4) }} />
-          <Link to="/news" className="mt-6 inline-flex text-sm text-primary">All tech headlines →</Link>
+          <Link to="/news" className="mt-8 inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-5 py-3 text-sm font-bold text-foreground shadow-pop-sm transition-transform hover:-translate-y-0.5">All tech headlines →</Link>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-16">
         <SectionHeading index="03" title="The one rule" note="Tech only" />
-        <div className="mt-8 grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
           {PROMISES.map((promise) => (
-            <div key={promise.title} className="bg-background p-6">
-              <h3 className="font-display text-lg font-semibold text-foreground">
+            <div key={promise.title} className="rounded-xl border-2 border-foreground bg-card p-6 shadow-pop">
+              <h3 className="font-display text-xl font-bold text-foreground">
                 {promise.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{promise.body}</p>
@@ -205,13 +205,13 @@ function Index() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-primary text-primary-foreground">
+      <section className="border-t-2 border-foreground bg-foreground text-background">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-14 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="font-display text-3xl font-semibold tracking-tight">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
               {CHANNEL.schedule}
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-primary-foreground/85">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-background/80">
               Subscribe and you get the build, the benchmark, and the part that broke — in the same
               video.
             </p>
@@ -220,7 +220,7 @@ function Index() {
             href={CHANNEL.subscribeUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-background px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-card"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-transform hover:-translate-y-0.5"
           >
             <Youtube className="h-4 w-4" aria-hidden />
             Subscribe
